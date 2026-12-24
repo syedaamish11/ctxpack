@@ -158,6 +158,23 @@ Copy the packed output directly to your clipboard and inspect the top 5 largest 
 ctxpack . --copy --top 5
 ```
 
+If no clipboard utility is available, `--copy` warns on stderr and exits
+with status 0 if packing succeeds. The pack still goes to stdout or the
+file specified by `-o`. Using `stats-demo` from the example above:
+
+```bash
+ctxpack stats-demo --copy > context.md
+```
+
+The warning is:
+
+```text
+ctxpack: warning: no clipboard utility found
+```
+
+The warning stays out of `context.md`. To save the pack without requesting
+clipboard access, run `ctxpack stats-demo -o context.md`.
+
 Export structured JSON or XML:
 
 ```bash
