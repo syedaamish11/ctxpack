@@ -250,6 +250,33 @@ packing everything, and with no changes it produces an empty pack. It is
 deliberately CLI-only — `changed` cannot be set in `ctxpack.toml`, so a
 committed config can't silently narrow everyone's packs.
 
+### Worked example: pack only changed files
+
+Run this sequence in an empty directory. It commits two files, modifies one file, and adds one untracked file.
+
+```bash
+mkdir changed-demo
+cd changed-demo
+git init
+git config user.name "Demo User"
+git config user.email "demo@example.com"
+printf '# Demo\n' > README.md
+printf 'print("hello")\n' > app.py
+git add README.md app.py
+git commit -m "Add demo files"
+printf 'print("changed")\n' > app.py
+printf '# Notes\n' > notes.md
+ctxpack . --changed --stats -o review.md
+```
+
+The command prints this line to stderr:
+
+```text
+ctxpack: 2 files, ~7 tokens (skipped: 0 binary, 0 too large, 0 over budget, 0 secret)
+```
+
+`review.md` contains `app.py` and `notes.md`. It does not contain the unchanged `README.md`.
+
 Rank files by relevance to a task, so the token budget is spent on the
 files the task is about:
 
