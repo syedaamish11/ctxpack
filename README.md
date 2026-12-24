@@ -296,27 +296,6 @@ summary). Secret files are never read or scored. `--task` composes with
 task is a per-run choice, so `task` cannot be set in `ctxpack.toml`. A
 task with no usable keywords (e.g. `--task "fix the bug"`) is an error.
 
-Try `--task` with a tight budget in an empty directory:
-
-```bash
-mkdir task-demo
-printf 'def verify_login(token):\n    return token == "valid"\n' > task-demo/auth.py
-printf 'Summary notes on UI layout, colors, and general project background for team review.\n' > task-demo/notes.md
-printf 'body { color: #333; font-family: sans-serif; margin: 0; padding: 16px; }\n' > task-demo/theme.css
-ctxpack task-demo --task "fix the login bug" --max-tokens 25 --stats -o task.md
-```
-
-`auth.py` matches `login` in its contents, fits in the 25-token budget, and
-is kept in `task.md`, while stderr reports the files skipped over budget:
-
-```text
-ctxpack: 1 files, ~14 tokens (skipped: 0 binary, 0 too large, 2 over budget, 0 secret)
-ctxpack: skipped over budget:
-  theme.css
-  notes.md
-```
-
-
 ### Worked example: keep the file that matches the task
 
 From an empty directory, with `ctxpack` installed:
