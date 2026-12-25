@@ -655,6 +655,19 @@ class CtxpackTests(unittest.TestCase):
             self.assertEqual(paths, [])
             self.assertIn("no changed files", stderr_text)
 
+    @unittest.skipUnless(shutil.which("git"), "git not available")
+    def test_changed_empty_repo_packs_empty_exit_0(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            root = base / "empty_repo"
+            self._make_repo(root)
+
+            code, paths, stderr_text = self._changed_paths(base, root)
+
+            self.assertEqual(code, 0)
+            self.assertEqual(paths, [])
+            self.assertIn("no changed files", stderr_text)
+
     def test_changed_non_repo_directory_returns_2(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)
