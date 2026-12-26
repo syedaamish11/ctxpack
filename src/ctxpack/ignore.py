@@ -95,6 +95,27 @@ def is_secret_path(rel_posix: str, is_dir: bool = False) -> bool:
     return any(fnmatch.fnmatch(name, pat) for pat in SECRET_FILE_PATTERNS)
 
 
+def _glob_variants(pattern: str) -> set[str]:
+    """Return pattern plus variants where a ``**`` segment matches zero dirs.
+
+    ``fnmatch`` treats ``**/`` as needing at least one directory level, so
+    ``src/**/*.py`` misses ``src/app.py`` and ``**/foo.log`` misses a
+    root-level ``foo.log``. Gitignore (and glob generally) let ``**`` span
+    zero directories too, which the extra variants restore.
+    """
+    variants = {pattern}
+    if pattern.startswith("**/"):
+        variants |= _glob_variants(pattern[3:])
+    index = pattern.find("/**/")
+    if index != -1:
+        variants |= _glob_variants(pattern[:index] + "/" + pattern[index + 4:])
+    return variants
+
+
+def _glob_match(path: str, pattern: str) -> bool:
+    return any(fnmatch.fnmatch(path, variant) for variant in _glob_variants(pattern))
+
+
 @dataclass(frozen=True)
 class IgnoreRule:
     """Represents a single gitignore-style pattern."""
@@ -154,9 +175,9 @@ class IgnoreRule:
             return False
 
         if self.anchored or "/" in self.pattern:
-            if fnmatch.fnmatch(rel, self.pattern):
+            if _glob_match(rel, self.pattern):
                 return True
-            if is_dir and fnmatch.fnmatch(rel, f"{self.pattern}/*"):
+            if is_dir and _glob_match(rel, f"{self.pattern}/*"):
                 return True
             return False
 
@@ -235,6 +256,6 @@ def matches_any_glob(rel_posix: str, patterns: Sequence[str]) -> bool:
         return True
     name = rel_posix.rsplit("/", 1)[-1]
     return any(
-        fnmatch.fnmatch(rel_posix, pat) or fnmatch.fnmatch(name, pat)
+        _glob_match(rel_posix, pat) or fnmatch.fnmatch(name, pat)
         for pat in patterns
     )
