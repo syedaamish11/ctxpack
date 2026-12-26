@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ctxpack-safe"
-version = "0.5.0"
+version = "0.6.0"
 description = "Pack any codebase into clean, token-budgeted Markdown, XML, or JSON context for LLMs. Secret-safe by default; no dependencies on Python 3.11+."
 readme = "README.md"
 license = { file = "LICENSE" }
