@@ -59,6 +59,33 @@ class CtxpackTests(unittest.TestCase):
                 [".gitignore", "app.py", "d.log", "sub/.gitignore", "sub/keep.tmp"],
             )
 
+    def test_double_star_glob_matches_zero_directories(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "src" / "sub").mkdir(parents=True)
+            (root / "src" / "app.py").write_text("top\n", encoding="utf-8")
+            (root / "src" / "sub" / "util.py").write_text("nested\n", encoding="utf-8")
+            (root / "README.md").write_text("docs\n", encoding="utf-8")
+
+            result = pack_directory(root, PackOptions(include=("src/**/*.py",)))
+            self.assertEqual(
+                [f.path for f in result.files],
+                ["src/app.py", "src/sub/util.py"],
+            )
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / ".gitignore").write_text("**/debug.log\n", encoding="utf-8")
+            (root / "app.py").write_text("print('hello')\n", encoding="utf-8")
+            (root / "debug.log").write_text("root noise\n", encoding="utf-8")
+            (root / "sub").mkdir()
+            (root / "sub" / "debug.log").write_text("nested noise\n", encoding="utf-8")
+
+            result = pack_directory(root)
+            self.assertEqual(
+                [f.path for f in result.files], [".gitignore", "app.py"]
+            )
+
     def test_skips_binary_and_large_files(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
