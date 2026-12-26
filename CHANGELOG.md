@@ -4,9 +4,13 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-26
+
 ### Added
 - README example showing `--format json` output and when to use it.
 - Worked README example for ranking files with `--task` under a tight token budget.
+- Demo GIF, secret-safe demo, .ctxpackignore negation and --changed examples, --copy fallback docs.
+- Tests for --changed renames and deletes.
 
 ## [0.5.0] - 2026-12-23
 
