@@ -595,3 +595,7 @@ of opening a public issue.
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+## MCP config guard
+
+`ctxpack guard mcp.json` statically flags risky MCP server config patterns (shell launch, plaintext env secrets, broad filesystem access, plain-http remotes). Secret values are never printed. It is a review aid, not a runtime proxy or guarantee.

@@ -167,6 +167,18 @@ def _copy_to_clipboard(text: str) -> bool:
 
 
 def main(argv: Sequence[str] | None = None) -> int:
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if argv[:1] == ["guard"]:
+        from ctxpack.guard import scan_file
+        if len(argv) != 2:
+            print("usage: ctxpack guard <mcp-config.json>", file=sys.stderr); return 2
+        try:
+            findings = scan_file(argv[1])
+        except (OSError, ValueError) as exc:
+            print(f"ctxpack guard: {exc}", file=sys.stderr); return 2
+        for f in findings: print(f"warning: {f}")
+        print(f"ctxpack guard: {len(findings)} finding(s)" if findings else "ctxpack guard: no risky patterns found")
+        return 1 if findings else 0
     """CLI entrypoint returning process exit code."""
     parser = build_parser()
     args = parser.parse_args(argv)

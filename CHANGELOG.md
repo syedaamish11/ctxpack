@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+- `ctxpack guard <mcp-config.json>` static MCP config safety scan.
+
 ## [0.6.0] - 2026-12-26
 
 ### Added
