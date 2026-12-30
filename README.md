@@ -596,6 +596,10 @@ The command can also be started directly with `python -m ctxpack.mcp`.
 Because the tool reads files accessible to the process, only connect it to
 trusted clients and review the packed output before sharing it.
 
+## MCP config guard
+
+`ctxpack guard mcp.json` statically flags risky MCP server config patterns (shell launch, plaintext env secrets, broad filesystem access, plain-http remotes). Secret values are never printed. It is a review aid, not a runtime proxy or guarantee.
+
 ## Development
 
 Run the test suite:
@@ -611,7 +615,3 @@ of opening a public issue.
 ## License
 
 MIT — see [LICENSE](LICENSE).
-
-## MCP config guard
-
-`ctxpack guard mcp.json` statically flags risky MCP server config patterns (shell launch, plaintext env secrets, broad filesystem access, plain-http remotes). Secret values are never printed. It is a review aid, not a runtime proxy or guarantee.
