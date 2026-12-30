@@ -35,6 +35,16 @@ class CtxpackTests(unittest.TestCase):
             paths = [f.path for f in result.files]
             self.assertEqual(paths, [".gitignore", "app.py", "keep.log"])
 
+    def test_exclude_directory_with_trailing_slash(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "vendor").mkdir()
+            (root / "vendor" / "keep.py").write_text("dependency", encoding="utf-8")
+            (root / "app.py").write_text("application", encoding="utf-8")
+
+            result = pack_directory(root, PackOptions(exclude=("vendor/",)))
+            self.assertEqual([f.path for f in result.files], ["app.py"])
+
     def test_respects_nested_gitignore(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
