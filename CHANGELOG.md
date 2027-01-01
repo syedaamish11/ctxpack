@@ -2,10 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [0.7.1] - 2027-01-01
 
 ### Fixed
-- Repeated runs with `-o` inside the source directory no longer pack the previous output.
+- Repeated runs with `-o` inside the source directory no longer pack the previous output. (@goooseby, #70)
+
+### Added
+- README example showing `ctxpack.toml` configuration precedence. (@sogav21, #69)
+- Test covering `--exclude` with a directory pattern ending in `/`. (@Fzufixer, #74)
+- Test covering `--changed` in an empty repository packing an empty bundle and exiting 0. (@Wareeday, #76)
+
+### Changed
+- Moved the MCP config guard README section above License so readers reach it. (@devkappiushon, #75)
 
 ## [0.7.0] - 2026-12-27
 
