@@ -838,6 +838,8 @@ class CtxpackTests(unittest.TestCase):
             self.assertEqual(paths, [])
             self.assertIn("no changed files", stderr_text)
 
+    
+
     def test_changed_non_repo_directory_returns_2(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)
@@ -1062,6 +1064,26 @@ class CtxpackTests(unittest.TestCase):
             # Only changed files, ranked: login.py before aaa.py, and
             # the clean login file stays out.
             self.assertEqual(paths, ["login.py", "aaa.py"])
+
+
+    @unittest.skipUnless(shutil.which("git"), "git not available")
+    def test_changed_empty_repo_packs_empty_exit_0(self) -> None:
+        # Issue #62: a freshly initialised repo with no commits and no
+        # files is not an error for --changed; it packs an empty bundle
+        # and exits 0, like a clean repo.
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            root = base / "repo"
+            self._make_repo(root)
+
+            code, paths, stderr_text = self._changed_paths(base, root)
+
+            self.assertEqual(code, 0)
+            self.assertEqual(paths, [])
+            self.assertIn("no changed files", stderr_text)
+            packed = json.loads((base / "out.json").read_text(encoding="utf-8"))
+            self.assertEqual(packed["summary"]["files"], 0)
+            self.assertEqual(packed["files"], [])
 
 
 if __name__ == "__main__":
