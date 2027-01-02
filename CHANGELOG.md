@@ -20,6 +20,11 @@ All notable changes to this project will be documented in this file.
 ### Added
 - `ctxpack guard <mcp-config.json>` static MCP config safety scan.
 
+### Fixed
+- `**` globs now match zero directories, so `src/**/*.py` includes files
+  directly under `src/` and `**/debug.log` ignores a root-level
+  `debug.log`. (@Dani-Google, #66)
+
 ## [0.6.0] - 2026-12-26
 
 ### Added
